@@ -1,8 +1,6 @@
 {
   "model_dir_env": "MATRIX_MODEL_DIR",
   "default_model_dir_darwin": "/Users/Shared/llama/models",
-  "fhs_llama": "/var/lib/cofiswarm/models/llama",
-  "fhs_mlx": "/var/lib/cofiswarm/models/mlx",
   "server_groups": [
     {
       "server_group": "coder7b",
