@@ -11,7 +11,15 @@
         "debugger",
         "optimizer",
         "programmer"
-      ]
+      ],
+      "server": {
+        "parallel": 4,
+        "ctx_per_slot": 1024,
+        "ctx_cap": 6144,
+        "flash_attn": true,
+        "cache_type_k": "q8_0",
+        "cache_type_v": "q8_0"
+      }
     },
     {
       "server_group": "llama8b",
@@ -24,7 +32,15 @@
         "frontend",
         "synthesis",
         "tester"
-      ]
+      ],
+      "server": {
+        "parallel": 5,
+        "ctx_per_slot": 1024,
+        "ctx_cap": 6144,
+        "flash_attn": true,
+        "cache_type_k": "q4_0",
+        "cache_type_v": "q8_0"
+      }
     },
     {
       "server_group": "mlx1b",
@@ -43,7 +59,13 @@
       "agents": [
         "reviewer",
         "security"
-      ]
+      ],
+      "server": {
+        "parallel": 2,
+        "ctx_per_slot": 4096,
+        "ctx_cap": 8192,
+        "flash_attn": true
+      }
     },
     {
       "server_group": "gemma2b",
@@ -52,7 +74,13 @@
       "model": "${MATRIX_MODEL_DIR}/small/gemma-2-2b-it-Q4_K_M.gguf",
       "agents": [
         "scout"
-      ]
+      ],
+      "server": {
+        "parallel": 1,
+        "ctx_per_slot": 2048,
+        "ctx_cap": 8192,
+        "flash_attn": true
+      }
     }
   ]
 }

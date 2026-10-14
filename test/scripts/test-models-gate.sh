@@ -13,6 +13,7 @@ python3 - "${ROOT}/catalog/manifest.json" <<'PY' || fail "catalog/manifest.json 
 import json, sys
 
 ENGINES = {"llama", "mlx", "ollama", "sglang", "vllm"}  # one per cofiswarm-infer-* repo
+KV_TYPES = {"f32", "f16", "bf16", "q8_0", "q4_0", "q4_1", "iq4_nl", "q5_0", "q5_1"}  # llama-server --cache-type-*
 m = json.load(open(sys.argv[1]))
 assert isinstance(m.get("model_dir_env"), str) and m["model_dir_env"], "model_dir_env missing"
 groups = m.get("server_groups")
@@ -42,6 +43,26 @@ for i, g in enumerate(groups):
         errors.append(f"{where}: agents must be a non-empty list of names")
     elif len(set(agents)) != len(agents):
         errors.append(f"{where}: duplicate agent in group")
+    # llama groups carry their llama-server tuning; the host launcher has no defaults for it.
+    if g.get("engine") == "llama":
+        srv = g.get("server")
+        if not isinstance(srv, dict):
+            errors.append(f"{where}: llama group needs a 'server' tuning object")
+        else:
+            for k in ("parallel", "ctx_per_slot", "ctx_cap"):
+                v = srv.get(k)
+                if not isinstance(v, int) or isinstance(v, bool) or v < 1:
+                    errors.append(f"{where}: server.{k} {v!r} not a positive int")
+            if not isinstance(srv.get("flash_attn"), bool):
+                errors.append(f"{where}: server.flash_attn must be true or false")
+            for k in ("cache_type_k", "cache_type_v"):
+                if k in srv and srv[k] not in KV_TYPES:
+                    errors.append(f"{where}: server.{k} {srv[k]!r} not in {sorted(KV_TYPES)}")
+            if srv.get("cache_type_v", "f16") != "f16" and srv.get("flash_attn") is not True:
+                errors.append(f"{where}: a quantized V cache needs server.flash_attn true")
+            extra = set(srv) - {"parallel", "ctx_per_slot", "ctx_cap", "flash_attn", "cache_type_k", "cache_type_v"}
+            if extra:
+                errors.append(f"{where}: unknown server keys {sorted(extra)}")
 if errors:
     sys.exit("\n".join(errors))
 print(f"ok: manifest — {len(groups)} server_groups, ports {sorted(ports)}")
