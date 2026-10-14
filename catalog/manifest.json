@@ -31,6 +31,9 @@
         "database",
         "foreman",
         "frontend",
+        "reflector",
+        "reviewer",
+        "security",
         "synthesis",
         "tester"
       ],
@@ -58,10 +61,7 @@
       "engine": "llama",
       "port": 8084,
       "model": "${MATRIX_MODEL_DIR}/large/gemma-2-9b-it-Q4_K_M.gguf",
-      "agents": [
-        "reviewer",
-        "security"
-      ],
+      "agents": [],
       "server": {
         "parallel": 2,
         "ctx_per_slot": 4096,

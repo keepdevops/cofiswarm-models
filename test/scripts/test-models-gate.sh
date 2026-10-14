@@ -39,8 +39,9 @@ for i, g in enumerate(groups):
     if not isinstance(g.get("model"), str) or not g["model"]:
         errors.append(f"{where}: model missing")
     agents = g.get("agents")
-    if not isinstance(agents, list) or not agents or not all(isinstance(a, str) and a for a in agents):
-        errors.append(f"{where}: agents must be a non-empty list of names")
+    # An empty list is a model no agent is assigned to (kept available, e.g. gemma9b).
+    if not isinstance(agents, list) or not all(isinstance(a, str) and a for a in agents):
+        errors.append(f"{where}: agents must be a list of names")
     elif len(set(agents)) != len(agents):
         errors.append(f"{where}: duplicate agent in group")
     # llama groups carry their llama-server tuning; the host launcher has no defaults for it.
