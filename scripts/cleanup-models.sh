@@ -6,15 +6,14 @@
 
 set -e
 
-# Default search roots (you can edit these)
-SEARCH_ROOTS=(
-    "/Users/Shared/Models"
-    "/Users/Shared/llama/models"
-    "$HOME/Models"
-    "$HOME/.cache/llama.cpp"
-    "$HOME/.cache/huggingface"
-    "/Users/Shared"
-)
+# Search roots come from configuration, never a built-in list: the model directory
+# (MATRIX_MODEL_DIR, required) plus any extra roots named explicitly, space-separated, in
+# COFISWARM_CLEANUP_EXTRA_ROOTS. The old built-in list swept all of /Users/Shared and the
+# Hugging Face cache; name those here if you really mean to clean them.
+: "${MATRIX_MODEL_DIR:?set MATRIX_MODEL_DIR to the model directory to clean}"
+SEARCH_ROOTS=("$MATRIX_MODEL_DIR")
+# shellcheck disable=SC2206
+[ -n "${COFISWARM_CLEANUP_EXTRA_ROOTS:-}" ] && SEARCH_ROOTS+=($COFISWARM_CLEANUP_EXTRA_ROOTS)
 
 echo "🔍 Model Cleanup Scanner for GGUF + MLX"
 echo "================================================"
@@ -113,4 +112,4 @@ for root in "${SEARCH_ROOTS[@]}"; do
 done
 
 echo ""
-echo "Ready for fresh model downloads into /Users/Shared/llama/models/"
+echo "Ready for fresh model downloads into $MATRIX_MODEL_DIR/"

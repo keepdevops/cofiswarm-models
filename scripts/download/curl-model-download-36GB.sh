@@ -1,13 +1,13 @@
 #!/bin/bash
 # ================================================
 # Cofiswarm 13-Agent Model Downloader for M3 36GB
-# Target: /Users/Shared/llama/models/
+# Target: $MATRIX_MODEL_DIR (required)
 # Organized by size
 # ================================================
 
 set -e  # Exit on error
 
-TARGET_DIR="/Users/Shared/llama/models"
+TARGET_DIR="${MATRIX_MODEL_DIR:?set MATRIX_MODEL_DIR to the model directory (no built-in default)}"
 mkdir -p "$TARGET_DIR"/{small,medium,large}
 cd "$TARGET_DIR"
 
