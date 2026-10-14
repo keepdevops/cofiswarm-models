@@ -1,12 +1,11 @@
 {
   "model_dir_env": "MATRIX_MODEL_DIR",
-  "default_model_dir_darwin": "/Users/Shared/llama/models",
   "server_groups": [
     {
       "server_group": "coder7b",
       "engine": "llama",
       "port": 8086,
-      "model": "/Users/Shared/llama/models/medium/qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+      "model": "${MATRIX_MODEL_DIR}/medium/qwen2.5-coder-7b-instruct-q4_k_m.gguf",
       "agents": [
         "architect",
         "debugger",
@@ -18,7 +17,7 @@
       "server_group": "llama8b",
       "engine": "llama",
       "port": 8085,
-      "model": "/Users/Shared/llama/models/medium/Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+      "model": "${MATRIX_MODEL_DIR}/medium/Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
       "agents": [
         "database",
         "foreman",
@@ -31,7 +30,7 @@
       "server_group": "mlx1b",
       "engine": "mlx",
       "port": 8083,
-      "model": "/Users/Shared/llama/models/MLX/MLX/Llama-3.2-1B-Instruct-4bit",
+      "model": "${MATRIX_MODEL_DIR}/MLX/MLX/Llama-3.2-1B-Instruct-4bit",
       "agents": [
         "mlx-scout"
       ]
@@ -40,7 +39,7 @@
       "server_group": "gemma9b",
       "engine": "llama",
       "port": 8084,
-      "model": "/Users/Shared/llama/models/large/gemma-2-9b-it-Q4_K_M.gguf",
+      "model": "${MATRIX_MODEL_DIR}/large/gemma-2-9b-it-Q4_K_M.gguf",
       "agents": [
         "reviewer",
         "security"
@@ -50,7 +49,7 @@
       "server_group": "gemma2b",
       "engine": "llama",
       "port": 8087,
-      "model": "/Users/Shared/llama/models/small/gemma-2-2b-it-Q4_K_M.gguf",
+      "model": "${MATRIX_MODEL_DIR}/small/gemma-2-2b-it-Q4_K_M.gguf",
       "agents": [
         "scout"
       ]
