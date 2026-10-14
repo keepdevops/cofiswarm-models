@@ -53,14 +53,15 @@ for i, g in enumerate(groups):
                 v = srv.get(k)
                 if not isinstance(v, int) or isinstance(v, bool) or v < 1:
                     errors.append(f"{where}: server.{k} {v!r} not a positive int")
-            if not isinstance(srv.get("flash_attn"), bool):
-                errors.append(f"{where}: server.flash_attn must be true or false")
+            for k in ("flash_attn", "kv_unified"):
+                if not isinstance(srv.get(k), bool):
+                    errors.append(f"{where}: server.{k} must be true or false")
             for k in ("cache_type_k", "cache_type_v"):
                 if k in srv and srv[k] not in KV_TYPES:
                     errors.append(f"{where}: server.{k} {srv[k]!r} not in {sorted(KV_TYPES)}")
             if srv.get("cache_type_v", "f16") != "f16" and srv.get("flash_attn") is not True:
                 errors.append(f"{where}: a quantized V cache needs server.flash_attn true")
-            extra = set(srv) - {"parallel", "ctx_per_slot", "ctx_cap", "flash_attn", "cache_type_k", "cache_type_v"}
+            extra = set(srv) - {"parallel", "ctx_per_slot", "ctx_cap", "flash_attn", "kv_unified", "cache_type_k", "cache_type_v"}
             if extra:
                 errors.append(f"{where}: unknown server keys {sorted(extra)}")
 if errors:
